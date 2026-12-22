@@ -1,14 +1,14 @@
-"""Run the original supplied tests against a selected messenger.py snapshot.
+"""Run the original starter_support/test_messenger.py suite against a snapshot.
 
 Run from the repository root in PowerShell:
   python run_version_tests.py V0-starter
-  python run_version_tests.py V2-certificate-verification test_01_import_certificate test_06_invalid_certificates_are_rejected
+  python run_version_tests.py V2-certificate-verification
   python run_version_tests.py V6-transactional-authentication
 
-The repo includes original starter support files under starter_support/: lib.py,
-test_messenger.py, and requirements.txt. On Windows, the supplied timeout_decorator uses SIGALRM;
-this runner replaces only that timeout wrapper with an identity decorator.
-Test methods/assertions are unchanged, but timeout enforcement is not tested.
+No test names means run the whole test_messenger.py suite. Optional test names
+select only those unittest methods. On Windows, the supplied timeout_decorator
+uses SIGALRM; this runner replaces only that timeout wrapper with an identity
+wrapper. Assertions are unchanged, but timeout enforcement is not tested.
 """
 from pathlib import Path
 import sys
@@ -17,7 +17,7 @@ import unittest
 
 root = Path(__file__).resolve().parent
 if len(sys.argv) < 2:
-    raise SystemExit("Usage: python run_version_tests.py VERSION_FOLDER [TEST_NAME ...]")
+    raise SystemExit("Usage: python run_version_tests.py VERSION_FOLDER [TEST_NAME ...]; without TEST_NAME, runs all test_messenger.py tests")
 version_dir = (root / sys.argv[1]).resolve()
 version_file = version_dir / "messenger.py"
 if not version_file.is_file():

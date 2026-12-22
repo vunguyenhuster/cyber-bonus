@@ -6,7 +6,7 @@ Prompt: ask for a review of the starter only. AI response summary: all four requ
 
 ## Verification commands
 
-- Original test command (project root): `python tests/test_messenger.py`.
+- Original test command (from `starter_support/`): `python test_messenger.py`.
 - Windows wrapper command (project root): `python run_version_tests.py V0-starter`.
 - Lab-native command from the tests folder on Linux/macOS: `python3 test_messenger.py`.
 
