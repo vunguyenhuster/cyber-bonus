@@ -1,12 +1,10 @@
 # R&D evidence index
 
-## A1 — Prompts and AI responses
+## A1 — Prompt and AI response
 
-Each `V0-starter/` through `V6-transactional-authentication/` folder contains:
-- `PROMPT.md`: the small task prompt for that version and an AI implementation-response summary.
-- `RESULT.md`: what changed, verification, observed outcome, and next step.
+Each version folder `V0-starter/` through `V6-transactional-authentication/` contains a `PROMPT.md` and an `AI_RESPONSE.md`. The response files contain actual AI-generated answers to those recorded prompts, written on 2026-12-22 for the A1 appendix.
 
-**Provenance note:** The prompts and AI-response notes were prepared as concise summaries for this R&D record. They are not claimed to be exact historical chat transcripts. If an instructor requires word-for-word transcripts, use exported conversation logs; do not relabel these summaries as verbatim.
+**Important provenance:** These responses were generated now to answer the prompts. They are **not** the original historical assistant completions from when each code snapshot was produced. Do not present them as historical verbatim transcripts. If the instructor requires the exact original responses, an exported chat transcript is still needed.
 
 ## A2 — Experiments and actual output
 
@@ -24,17 +22,17 @@ python V6-transactional-authentication/tamper_check.py
 python demo_conversation.py
 ```
 
-The output of each full `test_messenger.py` run is saved as `Vn-*/test_messenger-output.txt`. These show the progression: V0 18 errors, V1 18 errors, V2 15 errors, V3 7 errors, V4 5 errors, V5 all 18 pass, and V6 all 18 pass. The tamper experiment and conversation demo outputs are saved beside the V6 code / at `demo-output.txt`.
+Full `test_messenger.py` outputs are saved in each version folder as `test_messenger-output.txt`. Results: V0 18 errors, V1 18 errors, V2 15 errors, V3 7 errors, V4 5 errors, V5 all 18 pass, V6 all 18 pass. Focused test outputs are saved separately as `test-output.txt` where applicable. Tamper output is in V6; demo output is `demo-output.txt`.
 
-On Windows the runner replaces only the provided SIGALRM timeout decorator with an identity decorator; the original test methods/assertions are unchanged. The timeout limit itself is therefore not verified. `starter_support/` contains the original lab `lib.py`, `test_messenger.py`, and requirements file.
+On Windows the runner replaces only the provided SIGALRM timeout decorator with an identity decorator. Original test methods/assertions are unchanged; timeout enforcement is not verified. `starter_support/` contains original `lib.py`, `test_messenger.py`, and `requirements.txt` from the starter project.
 
 ## A3 — Git provenance
 
-Run from the repository root:
+`A3-git-log.txt` contains the dated commit history and tags. Reproduce the log with:
 
 ```powershell
 git log --reverse --format="%h %ad %s" --date=iso-strict
 git tag --list
 ```
 
-The commit history is organized with one commit per version, then later evidence/documentation commits. Annotated `lab-v0-*` through `lab-v6-*` tags now point to the corresponding version commits. Their tag creation dates are current record dates, not claims about when coding originally occurred. See `A3-git-log.txt` for the exact dated commit/tag output.
+There is one clear commit per V0–V6 plus follow-up commits for demo, A1/A2/A3 notes, and Answers. Annotated `lab-v0-*` through `lab-v6-*` tags point at the version commits. Tag creation timestamps are current evidence-record dates, not claims about when implementation originally occurred.

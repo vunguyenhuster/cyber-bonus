@@ -1,0 +1,3 @@
+# AI response (newly generated for A1 on 2026-12-22; not a historical transcript)
+
+I would make receive processing transactional: clone the saved per-contact state, perform any DH ratchet and message-chain derivation on that copy, and commit it only after AES-GCM verifies. The first receive must also create only a temporary state; otherwise an invalid first packet could leave an initial connection behind. A header-tamper test should check both rejection and unchanged receiver state, then retry the original packet. A replay test should fail after the original succeeds. Finally run the entire supplied suite and report its actual result and the Windows timeout limitation.

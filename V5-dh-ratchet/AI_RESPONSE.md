@@ -1,0 +1,3 @@
+# AI response (newly generated for A1 on 2026-12-22; not a historical transcript)
+
+When a new peer ratchet public key arrives, I would derive a receiving chain from the current local ratchet private key and that new public key. Then I would generate a fresh local ratchet pair and derive the next sending chain with the peer's new public key. I would reset the per-chain counters and put current and previous chain lengths in `n` and `pn`. Since the lab assumes in-order delivery for the required portion, I would first verify ordinary two-way and infrequent-reply conversations; skipped-message support can remain separate bonus work.

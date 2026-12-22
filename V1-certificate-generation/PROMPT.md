@@ -1,10 +1,8 @@
-# Prompt
+# A1 prompt (recorded task prompt)
 
 Implement only `generate_certificate()`. Use `generate_eg()` to create the client's long-term key pair. Return a dictionary with the requested `username` and public key, and retain the private key on the client for later DH use. Leave certificate reception and messaging unfinished.
 
-# AI response (implementation summary)
-
-Store the generated key pair on the client and return a certificate with username/public key; do not implement receive or messaging yet.
+The newly generated AI response for this prompt is in `AI_RESPONSE.md`. It is labelled as a new A1 reconstruction, not the historical completion.
 
 # Experiment commands (PowerShell, project root)
 
