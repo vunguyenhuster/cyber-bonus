@@ -1,13 +1,15 @@
-# Lab reconstruction — incremental checkpoints
+# Double Ratchet lab — incremental checkpoints
 
-Every version below is a real code snapshot and must be tested before continuing.
+Each version folder contains a code snapshot, a small implementation prompt, an AI response/implementation summary, and the actual focused test output and next-step assessment. The notes are written in English and avoid claiming that unrun checks passed.
 
-- V0: original starter, baseline failure.
-- V1: identity key generation and certificate output.
+- V0: original starter and baseline failure.
+- V1: identity-key generation and certificate output.
 - V2: trusted CA signature verification and storage.
-- V3: first session / sender-to-receiver message, including government key copy.
-- V4: symmetric chain evolution over multiple sends.
-- V5: DH ratchet and two-way conversation.
-- V6: tampering/replay rejection and full test suite.
+- V3: first encrypted message and government message-key copy.
+- V4: symmetric chain evolution across multiple sends.
+- V5: DH ratchet and two-way in-order conversation.
+- V6: transactional receive, tamper/replay checks, and full supplied test suite.
 
-Each version folder stores `messenger.py`, `PROMPT.md`, and `RESULT.md`. Prompts are small task-specific instructions; result files report actual tests and next steps. V6 is the final implementation. `demo_conversation.py` runs a simple two-message Alice/Bob exchange using `V6-transactional-authentication/messenger.py`; `demo-output.txt` is one captured successful run. The supplied tests are still the main verification.
+The final code snapshot is `V6-transactional-authentication/messenger.py`. Run the supplied suite with `python run_version_tests.py V6-transactional-authentication` from the project root. The Windows runner disables only the SIGALRM-based timeout decorator; timeout enforcement is not checked.
+
+For a visible two-way example, run `python demo_conversation.py`; `demo-output.txt` records one successful run.

@@ -1,13 +1,17 @@
 # V4 — Symmetric ratchet
 
-## Change
+## Prompt / AI response
 
-Each message derives a one-use message key and a next chain key; successful send/receive advances the corresponding chain.
+The AI guidance was to derive a one-use message key and next chain key using separate HMAC labels; advance the send chain after encryption and the receive chain after authenticated decryption.
 
-## Verification
+## Verification command
 
-The supplied repeated-send test and first-message receive test passed: 2 tests (`test-output.txt`).
+`python run_version_tests.py V4-symmetric-ratchet test_09_alice_send_bob_stream_messages_with_no_response test_03_receive_encrypted_message`
+
+## Actual result
+
+Both supplied tests passed; output is in `test-output.txt`.
 
 ## Evaluation / next step
 
-The tested one-way stream works. A reply requires deriving new chains from a DH ratchet step. Next add that transition and test two-way conversations.
+The one-way repeated-send case works. Next add DH-ratchet transitions for replies and test two-way conversations.

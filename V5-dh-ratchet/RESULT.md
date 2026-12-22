@@ -1,13 +1,17 @@
 # V5 — DH ratchet
 
-## Change
+## Prompt / AI response
 
-Added processing for a new peer ratchet key, new receive/send chains, and `n`/`pn` counters.
+The AI guidance was: when a new peer ratchet public key arrives, derive the receive chain with the current local ratchet private key, create a fresh local ratchet pair, and derive the send chain. Track `n` and `pn`.
 
-## Verification
+## Verification command
 
-The supplied conversation and infrequent-response tests passed: 2 tests (`test-output.txt`).
+`python run_version_tests.py V5-dh-ratchet test_04_conversation test_10_alice_send_bob_stream_messages_with_infrequent_response`
+
+## Actual result
+
+Both supplied tests passed; output is in `test-output.txt`.
 
 ## Evaluation / next step
 
-In-order two-way flows passed those tests. Review showed receive operations could mutate saved state before authentication completed, so a tampered first message could leave altered state. Next move receive work onto a temporary state copy and only save it after successful GCM verification; test rejection, rollback, replay, and the full suite.
+The tested in-order two-way flows pass. Review identified that receive setup could mutate saved state before GCM authentication. Next make receive transactional, then test tampering/replay and run the full suite.

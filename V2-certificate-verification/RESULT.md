@@ -1,13 +1,17 @@
 # V2 — Certificate verification
 
-## Change
+## Prompt / AI response
 
-Added certificate field checks, CA-signature verification, and storage of verified certificates only.
+The AI guidance was to validate fields, verify the CA signature over `str(certificate)` with `verify_with_ecdsa()`, and store only after success.
 
-## Verification
+## Verification command
 
-Supplied tests 01 (valid certificate import) and 06 (invalid signature rejected) passed: 2 tests total (`test-output.txt`).
+`python run_version_tests.py V2-certificate-verification test_01_import_certificate test_06_invalid_certificates_are_rejected`
+
+## Actual result
+
+2 tests passed; output is in `test-output.txt`.
 
 ## Evaluation / next step
 
-The certificate lifecycle now passes its focused supplied tests. Next establish a first Alice-to-Bob encrypted message and the required government copy of its message key.
+Certificate creation and verification work in the supplied focused tests. Next implement one encrypted message plus its government key copy.
