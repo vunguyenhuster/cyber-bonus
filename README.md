@@ -10,6 +10,6 @@ Each version folder contains a code snapshot, a small implementation prompt, an 
 - V5: DH ratchet and two-way in-order conversation.
 - V6: transactional receive, tamper/replay checks, and full supplied test suite.
 
-The final code snapshot is `V6-transactional-authentication/messenger.py`. Run the supplied suite with `python run_version_tests.py V6-transactional-authentication` from the project root. The Windows runner disables only the SIGALRM-based timeout decorator; timeout enforcement is not checked.
+The original starter support files are in `starter_support/`: `lib.py`, `test_messenger.py`, and `requirements.txt`. These are copied from the starter zip; all test versions call the supplied test methods unchanged. The final code snapshot is `V6-transactional-authentication/messenger.py`. Run the supplied suite with `python run_version_tests.py V6-transactional-authentication` from the project root. The Windows runner disables only the SIGALRM-based timeout decorator; timeout enforcement is not checked.
 
 For a visible two-way example, run `python demo_conversation.py`; `demo-output.txt` records one successful run.
