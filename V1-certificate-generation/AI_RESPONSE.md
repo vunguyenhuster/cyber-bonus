@@ -1,3 +1,6 @@
-# AI response (newly generated for A1 on 2026-12-22; not a historical transcript)
+# AI response — A1 reconstruction
 
-I would implement only `generate_certificate()`. It should call the provided `generate_eg()` helper, retain the returned private key on the client, and return a certificate with the requested username and public key. I would not implement certificate reception or messaging in this step. A direct field check is appropriate here because the supplied certificate test also calls `receive_certificate()`, which is intentionally still unfinished in V1.
+**Generated:** 2026-12-26T23:58:12+07:00[Asia/Bangkok]
+**Provenance:** Newly generated answer to the recorded prompt; not the original historical coding-session completion and not a verbatim transcript.
+
+Implement only `generate_certificate()`: call `generate_eg()` once, retain the returned private/public pair on the client, and return a dictionary with the supplied username and public key. Leave certificate reception and both messaging methods unimplemented so this version tests one small change. A direct field assertion is needed because the supplied certificate-import test continues into `receive_certificate()`.

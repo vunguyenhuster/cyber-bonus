@@ -1,3 +1,6 @@
-# AI response (newly generated for A1 on 2026-12-22; not a historical transcript)
+# AI response — A1 reconstruction
 
-I would add the first Alice-to-Bob message path only. The sender begins with a fresh ratchet key and derives a sending chain using the receiver's certified public key. The receiver starts from its certificate keypair and derives the matching receiving chain when the sender's ratchet public key arrives. From that chain, derive a message key and encrypt the plaintext with AES-GCM, authenticating the whole header as AAD. For government access, create a fresh ephemeral DH pair and IV per message, derive a wrapping AES key with the supplied helper, and encrypt a copy of the message key. I would test recipient and government decryption separately and defer replies to the next step.
+**Generated:** 2026-12-26T23:58:12+07:00[Asia/Bangkok]
+**Provenance:** Newly generated answer to the recorded prompt; not the original historical coding-session completion and not a verbatim transcript.
+
+For a first Alice-to-Bob send, derive the initial shared root from their certificate keys, create Alice's fresh ratchet keypair, and derive the initial sending chain. On Bob's first receive, use his certificate private key as the initial ratchet key and derive the matching receiving chain from Alice's header ratchet public key. Derive one message key with the supplied chain helpers. Encrypt the plaintext with AES-GCM using the complete header as AAD. Separately generate a fresh government ephemeral pair and IV, derive the government wrapping key with the supplied helper, and encrypt a copy of that message key. Do not implement replies in this step.

@@ -1,3 +1,6 @@
-# AI response (newly generated for A1 on 2026-12-22; not a historical transcript)
+# AI response — A1 reconstruction
 
-I would derive two independent values from the current chain key using the supplied HMAC helpers and distinct labels: one one-use AES message key and one next chain key. On send, I would use the message key for AES-GCM and advance the sending chain only after encryption succeeds. On receive, I would authenticate/decrypt first, then advance the receiving chain only after successful verification. I would leave DH key changes to a later step and test repeated sends on the same chain.
+**Generated:** 2026-12-26T23:58:12+07:00[Asia/Bangkok]
+**Provenance:** Newly generated answer to the recorded prompt; not the original historical coding-session completion and not a verbatim transcript.
+
+For each message, derive two separate HMAC outputs from the current chain key using different labels: the one-use AES message key and the next chain key. Encrypt with the message key, then advance the sender's chain. On receive, derive the corresponding message key and next chain key, but only store the next receive chain after AES-GCM authentication succeeds. Do not add a DH ratchet in this step.

@@ -12,7 +12,7 @@ Prompt: ask for a review of the starter only. AI response summary: all four requ
 
 ## Actual result
 
-The unmodified suite reported 18 setup errors at `generate_certificate()`. The original test script printed FAILED but returned exit code 0. The Windows wrapper also removes timeout enforcement, so for V0 its output is useful only as a diagnostic, not a timeout-checked run.
+The unmodified suite reported 18 setup errors at `generate_certificate()`. The Windows wrapper output is `test_messenger-output.txt`, and its process exit was 1. The original lab script may print FAILED while returning exit code 0; use the test summary as well as the exit code. The Windows wrapper removes timeout enforcement.
 
 ## Evaluation / next step
 

@@ -10,8 +10,8 @@ The AI guidance was: when a new peer ratchet public key arrives, derive the rece
 
 ## Actual result
 
-Both supplied tests passed; output is in `test-output.txt`.
+The full suite ran 18 tests and passed: `OK`; output is in `test_messenger-output.txt`. The conversation and infrequent-response focused checks also passed; output is in `test-output.txt`.
 
 ## Evaluation / next step
 
-The tested in-order two-way flows pass. Review identified that receive setup could mutate saved state before GCM authentication. Next make receive transactional, then test tampering/replay and run the full suite.
+The full suite passes for this snapshot. Review identified that receive setup could mutate saved state before GCM authentication. Next make receive transactional, then test tampering/replay and rerun the full suite.

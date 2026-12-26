@@ -14,7 +14,7 @@ The task was to do DH/chain changes on a temporary state and save only after AES
 
 The first tamper run rejected a changed header but reported that state had changed. Cause: first-receive setup was saved before the temporary copy existed. After moving initialization into the temporary path, the rerun reported: modified header rejected, state unchanged, original packet still decrypted, replay rejected.
 
-The final rerun of the full suite reported 18 tests passed in 0.989 seconds. The demo printed both Alice-to-Bob and Bob-to-Alice plaintexts correctly.
+Fresh rerun on 2026-12-26: the full suite reported 18 tests passed in 0.946 seconds (`test_messenger-output.txt`). The tamper/replay experiment reported modified header rejected, state unchanged, original decrypts, replay rejected (`tamper-output.txt`). The demo printed both Alice-to-Bob and Bob-to-Alice plaintexts correctly (`demo-output.txt`).
 
 ## Evaluation
 

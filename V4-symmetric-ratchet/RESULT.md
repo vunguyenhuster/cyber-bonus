@@ -10,8 +10,8 @@ The AI guidance was to derive a one-use message key and next chain key using sep
 
 ## Actual result
 
-Both supplied tests passed; output is in `test-output.txt`.
+The full suite ran 18 tests and reported 5 errors; see `test_messenger-output.txt`. The repeated-send and first-message focused checks passed; see `test-output.txt`.
 
 ## Evaluation / next step
 
-The one-way repeated-send case works. Next add DH-ratchet transitions for replies and test two-way conversations.
+The one-way repeated-send case works; the full suite still reports 5 errors around DH-reply behavior. Next add DH-ratchet transitions for replies and test two-way conversations.

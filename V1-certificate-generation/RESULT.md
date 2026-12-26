@@ -15,4 +15,4 @@ The private identity keypair stays on the client, while the returned certificate
 
 ## Evaluation / next step
 
-The supplied test combines certificate creation and reception, so it cannot isolate this V1 change. Next implement CA signature verification and run tests 01 and 06.
+The supplied full suite has 18 errors at this partial version, as expected while reception and messaging remain unfinished. It cannot isolate generation alone, so the direct field check is supplemental. Next implement CA signature verification and rerun the same full suite.

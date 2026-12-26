@@ -10,8 +10,8 @@ The AI implementation summary was to initialize sender/receiver state, derive a 
 
 ## Actual result
 
-Both supplied tests passed; see `test-output.txt`.
+The full suite ran 18 tests and reported 7 errors at this partial version; see `test_messenger-output.txt`. The first-message recipient and government-decrypt focused checks both passed; see `test-output.txt`.
 
 ## Evaluation / next step
 
-The first-message recipient and government decrypt paths work in these tests. Next advance chain keys for repeated messages.
+The first-message recipient and government decrypt paths work in the focused tests; the full suite still has 7 errors because repeated chains and replies are incomplete. Next advance chain keys for repeated messages.
