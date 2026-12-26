@@ -1,15 +1,16 @@
-# Double Ratchet lab — incremental checkpoints
+# Double Ratchet Lab repository map
 
-Each version folder contains a code snapshot, a small implementation prompt, an AI response/implementation summary, and the actual focused test output and next-step assessment. The notes are written in English and avoid claiming that unrun checks passed.
+## Final files — `FINAL_SUBMISSION/`
+Only the current files intended for hand-in: `messenger.py`, `Answers.pdf`, `Members.txt`, and the optional-project journey deck `slides.pdf` plus editable `slides.pptx`.
 
-- V0: original starter and baseline failure.
-- V1: identity-key generation and certificate output.
-- V2: trusted CA signature verification and storage.
-- V3: first encrypted message and government message-key copy.
-- V4: symmetric chain evolution across multiple sends.
-- V5: DH ratchet and two-way in-order conversation.
-- V6: transactional receive, tamper/replay checks, and full supplied test suite.
+## Version history — `V0-starter/` through `V6-transactional-authentication/`
+Each folder contains a complete messenger.py snapshot, prompt, AI response, result/decision, and full test_messenger.py output for that version.
 
-The original starter support files are in `starter_support/`: `lib.py`, `test_messenger.py`, and `requirements.txt`. These are copied from the starter zip; all test versions call the supplied test methods unchanged. The final code snapshot is `V6-transactional-authentication/messenger.py`. Run the supplied suite with `python run_version_tests.py V6-transactional-authentication` from the project root. The Windows runner disables only the SIGALRM-based timeout decorator; timeout enforcement is not checked.
+## R&D evidence — `RND_EVIDENCE/`
+Plan, A1 provenance, A2 test and demo outputs, A3 Git log, runners, and reproducibility notes.
 
-For a visible two-way example, run `python demo_conversation.py`; `demo-output.txt` records one successful run.
+## Starter support — `starter_support/`
+Original provided `lib.py`, `test_messenger.py`, and `requirements.txt`.
+
+## Archive — `archive/`
+Obsolete prior drafts only. These are not current deliverables.
