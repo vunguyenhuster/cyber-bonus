@@ -1,3 +1,27 @@
-# AI answer to V6 prompt — newly generated on 2026-12-27T09:41:06+07:00[Asia/Bangkok]
+# AI answer to V6 prompt — new A1 reconstruction (2026-12-27)
 
-The receive operation must not mutate live state before GCM authentication. I would create a temporary state copy; if this is the first message, build the initial receive state only in that temporary copy. Perform any DH-ratchet and chain-key derivation there. Check the message counter and derive the candidate message key, then call the supplied `decrypt_with_gcm()` with the full header as AAD. If any check or GCM verification fails, discard the copy. If it succeeds, advance `recv_ck`/`Nr` and replace the stored contact state. A replay should fail because its counter is already consumed. Verify a modified header, compare saved state before/after, retry the original packet, try replay, and run the full `test_messenger.py` suite. This is a newly generated answer to the prompt, not a historical response.
+The receiver should work on a temporary copy, including first-session initialization, and commit only after successful GCM authentication:
+
+```python
+if name in self.conns:
+    state = dict(self.conns[name])
+    state["skipped"] = dict(state["skipped"])
+else:
+    state = self._new_state(name, sending_first=False)
+
+# Parse header and apply a new DH ratchet to the temporary copy if needed.
+if remote_public != state["remote_ratchet_public"]:
+    self._dh_ratchet(state, remote_public)
+
+if message_number < state["Nr"]:
+    raise ValueError("Message key already consumed")
+
+mk, next_ck = self._kdf_chain(state["recv_ck"])
+plaintext = decrypt_with_gcm(mk, ciphertext, receiver_iv, str(header))
+state["recv_ck"] = next_ck
+state["Nr"] += 1
+self.conns[name] = state  # only after GCM authentication succeeds
+return plaintext
+```
+
+A tampered header should raise without altering saved contact state; the original packet should then still decrypt, and replay should fail because its message key/counter was already consumed. Run the full supplied suite after that check. Newly generated A1 answer on 2026-12-27; not the historical original.

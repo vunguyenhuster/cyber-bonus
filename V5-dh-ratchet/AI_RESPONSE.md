@@ -1,3 +1,20 @@
-# AI answer to V5 prompt — newly generated on 2026-12-27T09:41:06+07:00[Asia/Bangkok]
+# AI answer to V5 prompt — new A1 reconstruction (2026-12-27)
 
-When an incoming `ratchet_pub` differs from the stored remote key, I would save the previous sending-chain count as `PN`, reset `Ns` and `Nr`, and compute a receive DH secret using the current local ratchet private key and the new remote public key. `hkdf()` gives the updated root and receive chain. Then I would generate a new local ratchet pair, compute a second DH secret with the remote public key, and use `hkdf()` again for the updated root and sending chain. Outgoing headers carry the current `n` and previous `pn`; counters advance according to the chain. The required path stays in-order; run the conversation and infrequent-reply tests. This answer was newly generated for A1, not captured from the historical coding turn.
+```python
+def dh_ratchet(self, state, remote_public):
+    state["PN"] = state["Ns"]
+    state["Ns"] = 0
+    state["Nr"] = 0
+    state["remote_ratchet_public"] = remote_public
+
+    recv_dh = compute_dh(state["ratchet_private"], remote_public)
+    state["rk"], state["recv_ck"] = hkdf(state["rk"], recv_dh, "DoubleRatchet")
+
+    local = generate_eg()
+    send_dh = compute_dh(local["private"], remote_public)
+    state["rk"], state["send_ck"] = hkdf(state["rk"], send_dh, "DoubleRatchet")
+    state["ratchet_private"] = local["private"]
+    state["ratchet_public"] = local["public"]
+```
+
+For each outgoing message put the current `Ns` in header `n` and `PN` in `pn`, then increment `Ns` after send. Required delivery stays in order; this does not add skipped-key recovery. Newly generated A1 answer on 2026-12-27; not the historical original.
