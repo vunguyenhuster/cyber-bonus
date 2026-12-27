@@ -1,4 +1,4 @@
-# Double Ratchet Lab repository map
+# Cyber Bonus — Double Ratchet Lab
 
 ## Final submission — `FINAL_SUBMISSION/`
 This is the only current hand-in folder. It contains final `messenger.py`, `Answers.pdf`, `Members.txt`, optional-project `slides.pdf`, and editable `slides.pptx`.
