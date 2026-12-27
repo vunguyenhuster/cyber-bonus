@@ -1,6 +1,25 @@
-# AI response — A1 reconstruction
+# AI answer to V2 prompt — newly generated on 2026-12-27T09:41:06+07:00[Asia/Bangkok]
 
-**Generated:** 2026-12-26T23:58:12+07:00[Asia/Bangkok]
-**Provenance:** Newly generated answer to the recorded prompt; not the original historical coding-session completion and not a verbatim transcript.
+Below is an implementation for the requested method only. It uses the starter helper `verify_with_ecdsa()` and the same `str(certificate)` representation that the lab tests sign.
 
-Validate that the certificate has a non-empty string username and a byte public key. Verify the CA signature with the supplied `verify_with_ecdsa()` helper over `str(certificate)`, matching the lab's test helper. If validation fails or the signature is invalid, raise an exception; only after successful verification copy the certificate into the contact map. Leave message methods untouched in this step.
+```python
+def receive_certificate(self, certificate: dict, signature: bytes) -> None:
+    if (
+        not isinstance(certificate, dict)
+        or not isinstance(certificate.get("username"), str)
+        or not certificate.get("username")
+        or not isinstance(certificate.get("public_key"), bytes)
+        or not isinstance(signature, bytes)
+    ):
+        raise ValueError("Tampering detected!")
+
+    valid = verify_with_ecdsa(
+        self.ca_public_key, str(certificate), signature
+    )
+    if not valid:
+        raise ValueError("Tampering detected!")
+
+    self.certs[certificate["username"]] = dict(certificate)
+```
+
+Only a well-formed certificate with a valid CA signature is stored. Messaging remains unimplemented in this version. This is a new A1 answer, not a claim to reproduce the historical completion.

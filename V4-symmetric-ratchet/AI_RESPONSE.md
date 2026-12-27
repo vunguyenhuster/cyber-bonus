@@ -1,6 +1,3 @@
-# AI response — A1 reconstruction
+# AI answer to V4 prompt — newly generated on 2026-12-27T09:41:06+07:00[Asia/Bangkok]
 
-**Generated:** 2026-12-26T23:58:12+07:00[Asia/Bangkok]
-**Provenance:** Newly generated answer to the recorded prompt; not the original historical coding-session completion and not a verbatim transcript.
-
-For each message, derive two separate HMAC outputs from the current chain key using different labels: the one-use AES message key and the next chain key. Encrypt with the message key, then advance the sender's chain. On receive, derive the corresponding message key and next chain key, but only store the next receive chain after AES-GCM authentication succeeds. Do not add a DH ratchet in this step.
+For each current chain key, use `hmac_to_aes_key(chain_key, "message key")` to derive the one-use AES key and `hmac_to_hmac_key(chain_key, "chain key")` to derive its successor. On send, create the IV/header and ciphertext, and after encryption succeeds save the successor as `send_ck`. On receive, derive the same message key and successor, authenticate/decrypt the ciphertext using the full header as AAD, and save the successor as `recv_ck` only after decryption succeeds. Do not change DH ratchet keys in this step. This is a new response to the recorded prompt, not the original historical completion.

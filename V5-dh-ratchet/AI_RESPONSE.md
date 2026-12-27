@@ -1,6 +1,3 @@
-# AI response — A1 reconstruction
+# AI answer to V5 prompt — newly generated on 2026-12-27T09:41:06+07:00[Asia/Bangkok]
 
-**Generated:** 2026-12-26T23:58:12+07:00[Asia/Bangkok]
-**Provenance:** Newly generated answer to the recorded prompt; not the original historical coding-session completion and not a verbatim transcript.
-
-When the remote ratchet public key changes, save the previous sending-chain length into `PN`, reset the new chain counters, and derive the receive chain using the current local ratchet private key and the new remote public key. Then generate a fresh local ratchet keypair and derive the sending chain from a second DH result. Put current message number `n` and previous-chain count `pn` in the header. Keep required delivery in order; test the normal two-way conversation and infrequent-reply path.
+When an incoming `ratchet_pub` differs from the stored remote key, I would save the previous sending-chain count as `PN`, reset `Ns` and `Nr`, and compute a receive DH secret using the current local ratchet private key and the new remote public key. `hkdf()` gives the updated root and receive chain. Then I would generate a new local ratchet pair, compute a second DH secret with the remote public key, and use `hkdf()` again for the updated root and sending chain. Outgoing headers carry the current `n` and previous `pn`; counters advance according to the chain. The required path stays in-order; run the conversation and infrequent-reply tests. This answer was newly generated for A1, not captured from the historical coding turn.

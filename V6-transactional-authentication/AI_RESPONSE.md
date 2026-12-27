@@ -1,6 +1,3 @@
-# AI response — A1 reconstruction
+# AI answer to V6 prompt — newly generated on 2026-12-27T09:41:06+07:00[Asia/Bangkok]
 
-**Generated:** 2026-12-26T23:58:12+07:00[Asia/Bangkok]
-**Provenance:** Newly generated answer to the recorded prompt; not the original historical coding-session completion and not a verbatim transcript.
-
-Copy the saved per-contact state before processing a packet. If a new DH key arrives, perform both DH-ratchet updates on the copy. Derive the receiving message key and attempt AES-GCM decryption with the complete header as AAD. If authentication fails, discard the copy so no root, chain, counter, or first-session state is consumed. If it succeeds, advance the receive chain and commit the copy. Reject counters for already-consumed messages. Test a modified header, compare state before and after failure, retry the original packet, replay it, then run the full supplied suite.
+The receive operation must not mutate live state before GCM authentication. I would create a temporary state copy; if this is the first message, build the initial receive state only in that temporary copy. Perform any DH-ratchet and chain-key derivation there. Check the message counter and derive the candidate message key, then call the supplied `decrypt_with_gcm()` with the full header as AAD. If any check or GCM verification fails, discard the copy. If it succeeds, advance `recv_ck`/`Nr` and replace the stored contact state. A replay should fail because its counter is already consumed. Verify a modified header, compare saved state before/after, retry the original packet, try replay, and run the full `test_messenger.py` suite. This is a newly generated answer to the prompt, not a historical response.

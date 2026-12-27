@@ -4,7 +4,7 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 from pptx.enum.shapes import MSO_SHAPE
 from pathlib import Path
-ROOT=Path(__file__).resolve().parent; OUT=ROOT/'slides.pptx'
+ROOT=Path(__file__).resolve().parent.parent; OUT=ROOT/'slides.pptx'
 prs=Presentation(); prs.slide_width=Inches(13.333); prs.slide_height=Inches(7.5)
 DARK=RGBColor(31,58,104); BLUE=RGBColor(0,91,155); RED=RGBColor(197,31,47); GREEN=RGBColor(45,130,72); LIGHT=RGBColor(246,248,251); TEXT=RGBColor(35,39,47); GRAY=RGBColor(95,103,114); WHITE=RGBColor(255,255,255)
 def box(s,x,y,w,h,text,size=16,color=TEXT,bold=False,fill=None,align=None):
